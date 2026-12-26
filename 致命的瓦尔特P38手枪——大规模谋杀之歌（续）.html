@@ -1,4 +1,5 @@
 <script>
+/*
 // 1. 关闭浏览器自带的滚动位置恢复，避免和我们的代码冲突
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
@@ -28,6 +29,14 @@ window.addEventListener("pageshow", () => {
       window.scrollTo(0, parseInt(pos, 10));
     }, 50);
   }
+});
+*/
+
+window.addEventListener("beforeunload", ()=>{localStorage.setItem("scrollPosition",window.scrollY);});
+window.addEventListener("load", ()=>{const pos=localStorage.getItem("scrollPosition");
+if(pos){window.scrollTo(0,parseInt(pos));
+}
+
 });
 </script>
 
